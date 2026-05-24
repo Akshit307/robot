@@ -1,0 +1,68 @@
+### Get all robot commands
+GET http://localhost:5189/api/robot-commands
+
+### Get move commands
+GET http://localhost:5189/api/robot-commands/move
+
+### Get command by id
+GET http://localhost:5189/api/robot-commands/1
+
+### Create robot command
+POST http://localhost:5189/api/robot-commands
+Content-Type: application/json
+
+{
+    "name": "BLINK",
+    "isMoveCommand": false,
+    "description": "Blink the robot"
+}
+
+### Update robot command
+PUT http://localhost:5189/api/robot-commands/1
+Content-Type: application/json
+
+{
+    "name": "LEFT",
+    "isMoveCommand": true,
+    "description": "Updated description"
+}
+
+### Delete robot command
+DELETE http://localhost:5189/api/robot-commands/5
+
+### Get all maps
+GET http://localhost:5189/api/maps
+
+### Get square maps
+GET http://localhost:5189/api/maps/square
+
+### Get map by id
+GET http://localhost:5189/api/maps/1
+
+### Create map
+POST http://localhost:5189/api/maps
+Content-Type: application/json
+
+{
+    "name": "MARS",
+    "columns": 15,
+    "rows": 15,
+    "description": "Mars surface map"
+}
+
+### Update map
+PUT http://localhost:5189/api/maps/1
+Content-Type: application/json
+
+{
+    "name": "MOON",
+    "columns": 20,
+    "rows": 20,
+    "description": "Updated moon map"
+}
+
+### Delete map
+DELETE http://localhost:5189/api/maps/3
+
+### Check coordinate
+GET http://localhost:5189/api/maps/1/5-5
