@@ -63,11 +63,9 @@ public class BasicAuthenticationHandler : AuthenticationHandler<AuthenticationSc
         string email    = decodedCredentials[..separatorIndex];
         string password = decodedCredentials[(separatorIndex + 1)..];
 
-        Console.WriteLine($"DEBUG: email='{email}' password='{password}'");
 
         var user = UserDataAccess.GetUserByEmail(email);
 
-        Console.WriteLine($"DEBUG: user found = {user is not null}");
 
         if (user is null)
         {
@@ -75,11 +73,9 @@ public class BasicAuthenticationHandler : AuthenticationHandler<AuthenticationSc
             return Task.FromResult(AuthenticateResult.Fail("Authentication failed."));
         }
 
-        Console.WriteLine($"DEBUG: stored hash = {user.PasswordHash}");
 
         bool passwordValid = _hashingService.Verify(password, user.PasswordHash);
 
-        Console.WriteLine($"DEBUG: password valid = {passwordValid}");
 
         if (!passwordValid)
         {
